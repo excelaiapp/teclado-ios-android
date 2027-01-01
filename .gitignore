@@ -1,0 +1,7 @@
+# Compilados y cachés de Gradle/Kotlin
+build/
+.gradle/
+.kotlin/
+# Ruta local del SDK
+local.properties
+.DS_Store

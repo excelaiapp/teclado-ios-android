@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  El servicio que le da al teclado la captura de la app que tiene detrás. Un teclado vive en su propia ventana y Android no le deja
+  leer los píxeles de otra: la única vía sin pedir grabar la pantalla es `takeScreenshotOfWindow` de un servicio de accesibilidad.
+  Sólo se usa para eso: no lee textos ni toca nada, y las capturas no salen de la memoria del teclado. Los eventos (desplazar,
+  cambiar el contenido) sólo sirven para saber CUÁNDO volver a sacar la captura, así el vidrio sigue lo que se mueve detrás.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/vidrio_descripcion"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeViewScrolled|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="120"
+    android:settingsActivity="app.teclado.ios.AjustesActivity" />
